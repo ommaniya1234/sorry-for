@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Sorry ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffd6e7, #e8d5ff, #ffe4ec);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff6b9d;
+    animation: float 7s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    20% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+    background: rgba(255,255,255,0.85);
+    max-width: 450px;
+    width: 100%;
+    padding: 40px 28px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(180, 80, 130, 0.2);
+    border: 2px solid white;
+    position: relative;
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d94d85;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #777;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    padding: 13px 28px;
+    margin-top: 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff6b9d, #c77dff);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px #e9b2d0;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#letter {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+    color: #67445b;
+    line-height: 1.9;
+    font-size: 16px;
+    text-align: left;
+}
+
+.message h2 {
+    text-align: center;
+    color: #d94d85;
+    margin-bottom: 18px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 20px;
+    color: #d94d85;
+    font-style: italic;
+}
+
+.final {
+    margin-top: 25px;
+    color: #d94d85;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.small {
+    color: #999;
+    font-size: 12px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="emoji">🥺💗</div>
+
+    <h1>Hey, Diptii</h1>
+
+    <p class="subtitle">
+        I know I messed up yesterday night...
+        And there's something I really want to tell you.
+    </p>
+
+    <button onclick="openLetter()">
+        Open My Letter 💌
+    </button>
+
+    <div id="letter">
+
+        <div class="message">
+
+            <h2>I'm Really Sorry ❤️</h2>
+
+            Hey,
+
+            <br><br>
+
+            Mujhe pata hai ki kal raat maine tum par chillakar
+            bahut galat kiya.
+
+            <br><br>
+
+            Shayad us waqt mujhe apne gusse par control
+            rakhna chahiye tha, lekin maine aisa nahi kiya.
+            Aur ab mujhe us baat ka sach mein bahut regret hai.
+
+            <br><br>
+
+            Tum par chillana bilkul sahi nahi tha.
+            Tum deserve nahi karti ki koi tumse is tarah
+            baat kare.
+
+            <br><br>
+
+            Main apni galti ko justify nahi karunga.
+            Bas itna kehna chahta hoon ki I'm genuinely
+            sorry. 🥺
+
+            <br><br>
+
+            Tumhari friendship mere liye important hai
+            aur main nahi chahta ki meri ek galti ki wajah
+            se tumhe hurt feel ho.
+
+            <br><br>
+
+            I promise ki aage se apne gusse aur words
+            ka zyada dhyan rakhunga.
+
+            <br><br>
+
+            Please apna time lena. Main tum par
+            maaf karne ka koi pressure nahi daal raha.
+
+            <div class="signature">
+                Once Again...<br>
+                I'm Really Sorry ❤️
+            </div>
+
+        </div>
+
+        <div class="final">
+            Can we make things okay again? 🥹
+        </div>
+
+        <div class="small">
+            Made with a genuinely sorry heart 💗
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+
+    document.querySelector("button").style.display = "none";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💗", "💕", "❤️", "🌸"][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
